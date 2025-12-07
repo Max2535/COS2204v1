@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="Member1EditDlg" widgetVar="Member1EditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditMember1Title}">
+            <h:form id="Member1EditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{member1Controller.selected != null}">
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberId}" for="memberId" />
+                        <p:inputText id="memberId" value="#{member1Controller.selected.memberId}" title="#{bundle.EditMember1Title_memberId}" required="true" requiredMessage="#{bundle.EditMember1RequiredMessage_memberId}"/>
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberUsername}" for="memberUsername" />
+                        <p:inputText id="memberUsername" value="#{member1Controller.selected.memberUsername}" title="#{bundle.EditMember1Title_memberUsername}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberPassword}" for="memberPassword" />
+                        <p:inputText id="memberPassword" value="#{member1Controller.selected.memberPassword}" title="#{bundle.EditMember1Title_memberPassword}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberType}" for="memberType" />
+                        <p:inputText id="memberType" value="#{member1Controller.selected.memberType}" title="#{bundle.EditMember1Title_memberType}" required="true" requiredMessage="#{bundle.EditMember1RequiredMessage_memberType}"/>
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberImage}" for="memberImage" />
+                        <p:inputTextarea rows="4" cols="30" id="memberImage" value="#{member1Controller.selected.memberImage}" title="#{bundle.EditMember1Title_memberImage}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberEmail}" for="memberEmail" />
+                        <p:inputText id="memberEmail" value="#{member1Controller.selected.memberEmail}" title="#{bundle.EditMember1Title_memberEmail}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberBirthday}" for="memberBirthday" />
+                        <p:calendar id="memberBirthday" pattern="MM/dd/yyyy" value="#{member1Controller.selected.memberBirthday}" title="#{bundle.EditMember1Title_memberBirthday}"  showOn="button"/>
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberSex}" for="memberSex" />
+                        <p:inputText id="memberSex" value="#{member1Controller.selected.memberSex}" title="#{bundle.EditMember1Title_memberSex}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberFirstName}" for="memberFirstName" />
+                        <p:inputText id="memberFirstName" value="#{member1Controller.selected.memberFirstName}" title="#{bundle.EditMember1Title_memberFirstName}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberLastName}" for="memberLastName" />
+                        <p:inputText id="memberLastName" value="#{member1Controller.selected.memberLastName}" title="#{bundle.EditMember1Title_memberLastName}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_memberAddress}" for="memberAddress" />
+                        <p:inputText id="memberAddress" value="#{member1Controller.selected.memberAddress}" title="#{bundle.EditMember1Title_memberAddress}" />
+                        <p:outputLabel value="#{bundle.EditMember1Label_districtId}" for="districtId" />
+                        <p:inputText id="districtId" value="#{member1Controller.selected.districtId}" title="#{bundle.EditMember1Title_districtId}" />
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{member1Controller.update}" value="#{bundle.Save}" update="display,:Member1ListForm:datalist,:growl" oncomplete="handleSubmit(args, 'Member1EditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="Member1EditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

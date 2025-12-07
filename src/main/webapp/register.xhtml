@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+    <body>
+
+        <ui:composition template="./template.xhtml">
+
+            <ui:define name="body">
+                <h:form style=" width: 35%">
+                    <p:panel id="panel" header="New User">
+                        <!--<p:messages id="msgs" />-->
+                        <p:messages showDetail="true"/>
+                        <h:panelGrid columns="3" cellpadding="5">
+                            <p:outputLabel for="firstname" value="Firstname:" />
+                            <p:inputText id="firstname" value="#{userView.firstname}" required="true" label="Firstname" style=" width: 100%">
+                                <f:validateLength minimum="2" />
+                            </p:inputText>
+                            <p:message for="firstname" display="icon" />
+                            <p:outputLabel for="lastname" value="Lastname:" />
+                            <p:inputText id="lastname" value="#{userView.lastname}" label="Lastname" required="true" style=" width: 100%">
+                                <f:validateLength minimum="2" />
+                                <p:ajax update="msgLastname" event="keyup" />
+                            </p:inputText>
+                            <p:message for="lastname" id="msgLastname" display="icon" />
+
+                            <p:outputLabel for="feedback" value="Password: " />
+                            <p:password id="feedback" value="#{passwordView.password2}" feedback="true" required="true" />
+
+                            <p:outputLabel for="feedback1" value="Confirm Password: " />
+                            <p:password id="feedback1" value="#{passwordView.password2}" feedback="true" required="true" />
+
+                            <p:outputLabel for="Captcha" value="กรุณายืนยันตัวตน:" />
+                            <p:captcha id="Captcha" label="Captcha" />
+                        </h:panelGrid>
+                        <p:commandButton value="Check" actionListener="#{captchaView.submit}" ajax="false" icon="ui-icon-check"/>
+                        <!--<p:commandButton value="Save" update="panel" actionListener= icon="ui-icon-check" />-->
+                    </p:panel>
+                </h:form>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

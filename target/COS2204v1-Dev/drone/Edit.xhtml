@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DroneEditDlg" widgetVar="DroneEditDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.EditDroneTitle}">
+            <h:form id="DroneEditForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{droneController.selected != null}">
+                        <p:outputLabel value="#{bundle.EditDroneLabel_droneId}" for="droneId" />
+                        <p:inputText id="droneId" value="#{droneController.selected.droneId}" title="#{bundle.EditDroneTitle_droneId}" required="true" requiredMessage="#{bundle.EditDroneRequiredMessage_droneId}"/>
+                        <p:outputLabel value="#{bundle.EditDroneLabel_onhand}" for="onhand" />
+                        <p:inputText id="onhand" value="#{droneController.selected.onhand}" title="#{bundle.EditDroneTitle_onhand}" required="true" requiredMessage="#{bundle.EditDroneRequiredMessage_onhand}"/>
+                        <p:outputLabel value="#{bundle.EditDroneLabel_droneName}" for="droneName" />
+                        <p:inputText id="droneName" value="#{droneController.selected.droneName}" title="#{bundle.EditDroneTitle_droneName}" />
+                        <p:outputLabel value="#{bundle.EditDroneLabel_price}" for="price" />
+                        <p:inputText id="price" value="#{droneController.selected.price}" title="#{bundle.EditDroneTitle_price}" required="true" requiredMessage="#{bundle.EditDroneRequiredMessage_price}"/>
+                        <p:outputLabel value="#{bundle.EditDroneLabel_droneDeteil}" for="droneDeteil" />
+                        <p:inputTextarea rows="4" cols="30" id="droneDeteil" value="#{droneController.selected.droneDeteil}" title="#{bundle.EditDroneTitle_droneDeteil}" />
+                        <p:outputLabel value="#{bundle.EditDroneLabel_droneImage}" for="droneImage" />
+                        <p:inputTextarea rows="4" cols="30" id="droneImage" value="#{droneController.selected.droneImage}" title="#{bundle.EditDroneTitle_droneImage}" />
+                        <p:outputLabel value="#{bundle.EditDroneLabel_slides1}" for="slides1" />
+                        <p:inputTextarea rows="4" cols="30" id="slides1" value="#{droneController.selected.slides1}" title="#{bundle.EditDroneTitle_slides1}" />
+                        <p:outputLabel value="#{bundle.EditDroneLabel_slides2}" for="slides2" />
+                        <p:inputTextarea rows="4" cols="30" id="slides2" value="#{droneController.selected.slides2}" title="#{bundle.EditDroneTitle_slides2}" />
+                        <p:outputLabel value="#{bundle.EditDroneLabel_slides3}" for="slides3" />
+                        <p:inputTextarea rows="4" cols="30" id="slides3" value="#{droneController.selected.slides3}" title="#{bundle.EditDroneTitle_slides3}" />
+                    </p:panelGrid>
+                    <p:commandButton actionListener="#{droneController.update}" value="#{bundle.Save}" update="display,:DroneListForm:datalist,:growl" oncomplete="handleSubmit(args, 'DroneEditDialog');"/>
+                    <p:commandButton value="#{bundle.Cancel}" onclick="DroneEditDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

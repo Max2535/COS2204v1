@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:o="http://omnifaces.org/ui">
+    <h:head>
+        <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+        <title>PrimeFaces</title>
+        <f:event type="preRenderView" listener="#{Cherck.CherckLogin()}"/>
+    </h:head>
+
+    <ui:composition template="/template.xhtml">
+
+
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListDroneTitle}"></h:outputText>
+        </ui:define>
+
+        <ui:define name="body">
+            <h:form id="DroneListForm">
+                <p:panel header="#{bundle.ListDroneTitle}">
+                    <p:dataTable id="datalist" value="#{droneController.items}" var="item"
+                                 selectionMode="single" selection="#{droneController.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.droneId}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+
+                        <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
+
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_droneId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.droneId}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_onhand}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.onhand}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_droneName}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.droneName}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_price}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.price}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">                                
+                                <h:outputText value="EAN-13" />
+                            </f:facet>
+                            <p:barcode value="0123456789012" type="ean13"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_droneImage}"/>
+                            </f:facet>
+                            <o:graphicImage value="#{item.droneImage}" width="150" height="150" dataURI="true"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_slides1}"/>
+                            </f:facet>
+                            <o:graphicImage value="#{item.slides1}" width="150" height="150" dataURI="true"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_slides2}"/>
+                            </f:facet>
+                            <o:graphicImage value="#{item.slides2}" width="150" height="150" dataURI="true"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListDroneTitle_slides3}"/>
+                            </f:facet>
+                            <o:graphicImage value="#{item.slides3}" width="150" height="150" dataURI="true"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <p:commandButton id="createButton" icon="ui-icon-plus"   value="#{bundle.Create}" actionListener="#{droneController.prepareCreate}" update=":DroneCreateForm" oncomplete="PF('DroneCreateDialog').show()"/>
+                            <p:commandButton id="viewButton"   icon="ui-icon-search" value="#{bundle.View}" update=":DroneViewForm" oncomplete="PF('DroneViewDialog').show()" disabled="#{empty droneController.selected}"/>
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":DroneEditForm" oncomplete="PF('DroneEditDialog').show()" disabled="#{empty droneController.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{droneController.destroy}" update=":growl,datalist" disabled="#{empty droneController.selected}"/>
+                        </f:facet>
+                    </p:dataTable>
+                </p:panel>
+            </h:form>
+
+            <ui:include src="Create.xhtml"/>
+            <ui:include src="Edit.xhtml"/>
+            <ui:include src="View.xhtml"/>
+        </ui:define>
+    </ui:composition>
+
+</html>

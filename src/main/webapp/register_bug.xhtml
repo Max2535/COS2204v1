@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:o="http://omnifaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <script type="text/javascript">
+            //ต้องเปลี่ยนเป็นไทย
+            PrimeFaces.locales['tr'] = {
+                closeText: 'ใกล้',
+                prevText: 'กลับ',
+                nextText: 'ข้างหน้า',
+                currentText: 'วันนี้',
+                monthNames: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'],
+                monthNamesShort: ['มค', 'กพ', 'มีค', 'เมย', 'พค', 'มิย', 'กค', 'สค', 'กย', 'ตค', 'พย', 'ธค'],
+                dayNames: ['อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์', 'จันทร์'],
+                dayNamesShort: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
+                dayNamesMin: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'],
+                weekHeader: 'Hf',
+                firstDay: 1,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: '',
+                timeOnlyTitle: 'Zaman Seçiniz',
+                timeText: 'Zaman',
+                hourText: 'Saat',
+                minuteText: 'Dakika',
+                secondText: 'Saniye',
+                ampm: false,
+                month: 'Ay',
+                week: 'Hafta',
+                day: 'Gün',
+                allDayText: 'Tüm Gün'
+            };
+        </script>
+    </h:head>
+    <h:body>
+        Hello from Facelets
+        <p:growl id="growl" sticky="true" showDetail="true"/>
+        <f:view>
+
+
+            <h:form>
+                <h1><h:outputText value="Create/Edit"/></h1>
+                <p:panelGrid id="display" columns="2">
+                    <p:outputLabel value="MemberId:" for="memberId" />
+                    <p:inputText id="memberId" value="#{max.login.Member1.memberId}" title="MemberId" required="true" requiredMessage="The MemberId field is required."/>
+                    <p:outputLabel value="MemberUsername:" for="memberUsername" />
+                    <p:inputText id="memberUsername" value="#{max.login.Member1.memberUsername}" title="MemberUsername" />
+                    <p:outputLabel value="MemberPassword:" for="memberPassword" />
+                    <p:inputText id="memberPassword" value="#{max.login.Member1.memberPassword}" title="MemberPassword" />
+                    <p:outputLabel value="MemberType:" for="memberType" />
+                    <p:inputText id="memberType" value="#{max.login.Member1.memberType}" title="MemberType" required="true" requiredMessage="The MemberType field is required."/>
+                    <p:outputLabel value="MemberEmail:" for="memberEmail" />
+                    <p:inputText id="memberEmail" value="#{max.login.Member1.memberEmail}" title="MemberEmail" />
+                    <p:outputLabel value="MemberBirthday:" for="memberBirthday" />     
+                    <p:calendar locale="tr" id="memberBirthday" value="#{max.login.Member1.memberBirthday}" title="MemberBirthday"/>
+                    <p:outputLabel value="MemberSex:" for="memberSex" />
+                    <p:inputText id="memberSex" value="#{max.login.Member1.memberSex}" title="MemberSex" />
+                    <p:outputLabel value="MemberFirstName:" for="memberFirstName" />
+                    <p:inputText id="memberFirstName" value="#{max.login.Member1.memberFirstName}" title="MemberFirstName" />
+                    <p:outputLabel value="MemberLastName:" for="memberLastName" />
+                    <p:inputText id="memberLastName" value="#{max.login.Member1.memberLastName}" title="MemberLastName" />
+                    <p:outputLabel value="MemberAddress:" for="memberAddress" />
+                    <p:inputText id="memberAddress" value="#{max.login.Member1.memberAddress}" title="MemberAddress" />
+                    <p:outputLabel value="DistrictId:" for="districtId" />
+                    <p:inputText id="districtId" value="#{max.login.Member1.districtId}" title="DistrictId" />
+
+                    <p:outputLabel value="MemberImage:" for="memberImage" />
+                    <h:panelGroup>
+                        <o:graphicImage rendered="#{max.login.Member1.memberImage!=null}" id="memberImage" value="#{max.login.Member1.memberImage}" title="MemberImage" width="150" height="150" dataURI="true"/>
+                        <p:commandButton value="Clear" actionListener="#{fileUploadController.imageClear()}" update=":growl" process="@this"/>
+                    </h:panelGroup>
+
+                    <p:outputLabel value="File Upload"/>
+                    <p:fileUpload fileUploadListener="#{fileUploadController.fileUpload3}" update="display" auto="true" mode="advanced" allowTypes="/(\.|\/)(gif|jpe?g|png)$/"/>
+                    <!--ต้องแก้อีก-->
+
+                    <p:messages showDetail="true"/>
+                    <p:captcha label="Captcha" />
+                    <p:commandButton value="Check" actionListener="#{captchaView.submit}" ajax="false" icon="ui-icon-check"/>
+                </p:panelGrid>
+            </h:form>
+
+        </f:view>
+
+    </h:body>
+</html>
+

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:o="http://omnifaces.org/ui">
+    <h:head>
+        <meta content='text/html; charset=UTF-8' http-equiv="Content-Type"/>
+        <title>PrimeFaces</title>
+        <f:event type="preRenderView" listener="#{Cherck.CherckLogin()}"/>
+    </h:head>
+    <ui:composition template="/template.xhtml">
+
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListMember1Title}"></h:outputText>
+        </ui:define>
+
+        <ui:define name="body">
+            <h:form id="Member1ListForm">
+                <p:panel header="#{bundle.ListMember1Title}">
+                    <p:dataTable id="datalist" value="#{member1Controller.items}" var="item"
+                                 selectionMode="single" selection="#{member1Controller.selected}"
+                                 paginator="true"
+                                 rowKey="#{item.memberId}"
+                                 rows="10"
+                                 rowsPerPageTemplate="10,20,30,40,50"
+                                 >
+
+                        <p:ajax event="rowSelect"   update="createButton viewButton editButton deleteButton"/>
+                        <p:ajax event="rowUnselect" update="createButton viewButton editButton deleteButton"/>
+
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberId}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberUsername}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberUsername}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberPassword}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberPassword}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberType}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberType}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberImage}"/>
+                            </f:facet>
+                            <o:graphicImage value="#{item.memberImage}" width="150" height="150" dataURI="true"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberEmail}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberEmail}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberBirthday}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberBirthday}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberSex}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberSex}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberFirstName}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberFirstName}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberLastName}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberLastName}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_memberAddress}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.memberAddress}"/>
+                        </p:column>
+                        <p:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMember1Title_districtId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.districtId}"/>
+                        </p:column>
+                        <f:facet name="footer">
+                            <p:commandButton id="createButton" icon="ui-icon-plus"   value="#{bundle.Create}" actionListener="#{member1Controller.prepareCreate}" update=":Member1CreateForm" oncomplete="PF('Member1CreateDialog').show()"/>
+                            <p:commandButton id="viewButton"   icon="ui-icon-search" value="#{bundle.View}" update=":Member1ViewForm" oncomplete="PF('Member1ViewDialog').show()" disabled="#{empty member1Controller.selected}"/>
+                            <p:commandButton id="editButton"   icon="ui-icon-pencil" value="#{bundle.Edit}" update=":Member1EditForm" oncomplete="PF('Member1EditDialog').show()" disabled="#{empty member1Controller.selected}"/>
+                            <p:commandButton id="deleteButton" icon="ui-icon-trash"  value="#{bundle.Delete}" actionListener="#{member1Controller.destroy}" update=":growl,datalist" disabled="#{empty member1Controller.selected}"/>
+                        </f:facet>
+                    </p:dataTable>
+                </p:panel>
+            </h:form>
+
+            <ui:include src="Create.xhtml"/>
+            <ui:include src="Edit.xhtml"/>
+            <ui:include src="View.xhtml"/>
+        </ui:define>
+    </ui:composition>
+
+</html>

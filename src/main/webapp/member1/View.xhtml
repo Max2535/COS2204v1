@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="Member1ViewDlg" widgetVar="Member1ViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewMember1Title}">
+            <h:form id="Member1ViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{member1Controller.selected != null}">
+                        <h:outputText value="#{bundle.ViewMember1Label_memberId}"/>
+                        <h:outputText value="#{member1Controller.selected.memberId}" title="#{bundle.ViewMember1Title_memberId}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberUsername}"/>
+                        <h:outputText value="#{member1Controller.selected.memberUsername}" title="#{bundle.ViewMember1Title_memberUsername}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberPassword}"/>
+                        <h:outputText value="#{member1Controller.selected.memberPassword}" title="#{bundle.ViewMember1Title_memberPassword}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberType}"/>
+                        <h:outputText value="#{member1Controller.selected.memberType}" title="#{bundle.ViewMember1Title_memberType}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberImage}"/>
+                        <h:outputText value="#{member1Controller.selected.memberImage}" title="#{bundle.ViewMember1Title_memberImage}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberEmail}"/>
+                        <h:outputText value="#{member1Controller.selected.memberEmail}" title="#{bundle.ViewMember1Title_memberEmail}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberBirthday}"/>
+                        <h:outputText value="#{member1Controller.selected.memberBirthday}" title="#{bundle.ViewMember1Title_memberBirthday}">
+                            <f:convertDateTime pattern="MM/dd/yyyy" />
+                        </h:outputText>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberSex}"/>
+                        <h:outputText value="#{member1Controller.selected.memberSex}" title="#{bundle.ViewMember1Title_memberSex}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberFirstName}"/>
+                        <h:outputText value="#{member1Controller.selected.memberFirstName}" title="#{bundle.ViewMember1Title_memberFirstName}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberLastName}"/>
+                        <h:outputText value="#{member1Controller.selected.memberLastName}" title="#{bundle.ViewMember1Title_memberLastName}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_memberAddress}"/>
+                        <h:outputText value="#{member1Controller.selected.memberAddress}" title="#{bundle.ViewMember1Title_memberAddress}"/>
+                        <h:outputText value="#{bundle.ViewMember1Label_districtId}"/>
+                        <h:outputText value="#{member1Controller.selected.districtId}" title="#{bundle.ViewMember1Title_districtId}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="Member1ViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

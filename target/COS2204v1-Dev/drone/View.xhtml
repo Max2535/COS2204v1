@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition>
+
+        <p:dialog id="DroneViewDlg" widgetVar="DroneViewDialog" modal="true" resizable="false" appendTo="@(body)" header="#{bundle.ViewDroneTitle}">
+            <h:form id="DroneViewForm">
+                <h:panelGroup id="display">
+                    <p:panelGrid columns="2" rendered="#{droneController.selected != null}">
+                        <h:outputText value="#{bundle.ViewDroneLabel_droneId}"/>
+                        <h:outputText value="#{droneController.selected.droneId}" title="#{bundle.ViewDroneTitle_droneId}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_onhand}"/>
+                        <h:outputText value="#{droneController.selected.onhand}" title="#{bundle.ViewDroneTitle_onhand}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_droneName}"/>
+                        <h:outputText value="#{droneController.selected.droneName}" title="#{bundle.ViewDroneTitle_droneName}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_price}"/>
+                        <h:outputText value="#{droneController.selected.price}" title="#{bundle.ViewDroneTitle_price}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_droneDeteil}"/>
+                        <h:outputText value="#{droneController.selected.droneDeteil}" title="#{bundle.ViewDroneTitle_droneDeteil}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_droneImage}"/>
+                        <h:outputText value="#{droneController.selected.droneImage}" title="#{bundle.ViewDroneTitle_droneImage}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_slides1}"/>
+                        <h:outputText value="#{droneController.selected.slides1}" title="#{bundle.ViewDroneTitle_slides1}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_slides2}"/>
+                        <h:outputText value="#{droneController.selected.slides2}" title="#{bundle.ViewDroneTitle_slides2}"/>
+                        <h:outputText value="#{bundle.ViewDroneLabel_slides3}"/>
+                        <h:outputText value="#{droneController.selected.slides3}" title="#{bundle.ViewDroneTitle_slides3}"/>
+                    </p:panelGrid>
+                    <p:commandButton value="#{bundle.Close}" onclick="DroneViewDialog.hide()"/>
+                </h:panelGroup>
+            </h:form>
+        </p:dialog>
+
+    </ui:composition>
+</html>

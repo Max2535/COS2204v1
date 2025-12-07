@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <ui:composition template="./template.xhtml">
+            <ui:define name="body">
+
+                <f:view>
+                    <center>
+                        <h:form>
+                            <p:growl id="growl" showDetail="true" sticky="true" />  
+                            <p:panelGrid columns="2" style=" width: 50%;">
+                                <f:facet name="header">Login Form</f:facet>
+                                <h:outputText value="USERNAME"/>
+                                <p:inputText value="#{userLoginView.username}" style=" width: 100%" />
+                                <h:outputText value="PASSWORD"/> 
+                                <p:password value="#{userLoginView.password}" style=" width: 100%"/>
+                                <f:facet name="footer">
+                                    <p:commandButton value="Login" update="growl" action="#{userLoginView.login()}" icon="fa fa-fw fa-sign-in"/>
+                                </f:facet>
+                            </p:panelGrid>
+                        </h:form>
+                    </center>
+                </f:view>
+            </ui:define>
+        </ui:composition>
+    </h:body>
+</html>
